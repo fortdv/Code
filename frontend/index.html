@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catálogo de documentos de consulta interna">
+    <title>Catálogo documental | Consulta interna</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Catálogo documental, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">Catálogo <strong>documental</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="active" href="#inicio">Inicio</a>
+        <a href="#catalogo">Documentos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+      </nav>
+      <a class="nav-action" href="#catalogo">Explorar catálogo <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-inner">
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-spark spark-one">✦</div>
+            <div class="art-spark spark-two">✦</div>
+            <div class="folder-back"></div>
+            <div class="folder-front"></div>
+            <div class="paper paper-one"><i></i><i></i><i></i></div>
+            <div class="paper paper-two"><i></i><i></i><i></i></div>
+            <div class="paper paper-three"><b>PDF</b><i></i><i></i></div>
+            <div class="art-caption"><span class="caption-check">✓</span><span>Información organizada<br><strong>en un solo lugar</strong></span></div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="hero-kicker"><span></span> Consulta interna</p>
+            <h1>Encuentra la información que necesitas</h1>
+            <p class="hero-description">Explora instructivos, procedimientos y formularios desde un catálogo simple y ordenado.</p>
+            <form class="hero-search" id="search-form" role="search">
+              <label class="sr-only" for="search">Buscar documentos</label>
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="search" type="search" placeholder="Busca por nombre o categoría" autocomplete="off">
+              <button type="submit">Buscar</button>
+            </form>
+            <p class="search-hint">Prueba con términos como “archivo”, “formulario” o una categoría.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-info" id="como-funciona" aria-label="Características del catálogo">
+        <article class="info-card">
+          <span class="info-icon icon-blue" aria-hidden="true">⌕</span>
+          <div><h2>Búsqueda sencilla</h2><p>Encuentra documentos por su nombre o categoría.</p></div>
+        </article>
+        <article class="info-card">
+          <span class="info-icon icon-teal" aria-hidden="true">▤</span>
+          <div><h2>Contenido organizado</h2><p>Revisa los recursos disponibles en un catálogo común.</p></div>
+        </article>
+        <article class="info-card">
+          <span class="info-icon icon-gold" aria-hidden="true">✓</span>
+          <div><h2>Consulta directa</h2><p>Filtra los resultados y accede rápidamente a lo que buscas.</p></div>
+        </article>
+      </section>
+
+      <section class="catalogue-section" id="catalogo">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Biblioteca de consulta</p>
+            <h2>Documentos disponibles</h2>
+            <p class="section-description">Selecciona una categoría o busca por palabras clave.</p>
+          </div>
+          <span id="count" class="result-count">Cargando documentos…</span>
+        </div>
+
+        <div class="filters">
+          <label class="sr-only" for="category">Filtrar por categoría</label>
+          <select id="category"><option value="">Todas las categorías</option></select>
+          <button id="clear" type="button" class="clear-button">Limpiar filtros</button>
+        </div>
+        <p id="error" class="error" role="status" hidden></p>
+        <div id="catalogue" class="catalogue" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Catálogo documental</span><span>Consulta y organización de documentos</span></footer>
+  </body>
+</html>

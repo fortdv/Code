@@ -1,0 +1,10 @@
+[
+  {"id":"DOC-001","titulo":"Guía de atención ciudadana","categoria":"Procedimientos","formato":"PDF","actualizado":"2026-11-12"},
+  {"id":"DOC-002","titulo":"Protocolo de gestión documental","categoria":"Gestión documental","formato":"PDF","actualizado":"2026-10-28"},
+  {"id":"DOC-003","titulo":"Instructivo para solicitudes internas","categoria":"Instructivos","formato":"PDF","actualizado":"2026-10-16"},
+  {"id":"DOC-004","titulo":"Formulario de actualización de datos","categoria":"Formularios","formato":"DOCX","actualizado":"2026-09-30"},
+  {"id":"DOC-005","titulo":"Manual de archivo y conservación","categoria":"Gestión documental","formato":"PDF","actualizado":"2026-09-18"},
+  {"id":"DOC-006","titulo":"Procedimiento de acceso a sistemas","categoria":"Procedimientos","formato":"PDF","actualizado":"2026-08-25"},
+  {"id":"DOC-007","titulo":"Plantilla de acta de reunión","categoria":"Formularios","formato":"DOCX","actualizado":"2026-08-08"},
+  {"id":"DOC-008","titulo":"Preguntas frecuentes del servicio","categoria":"Instructivos","formato":"PDF","actualizado":"2026-07-21"}
+]

@@ -1,0 +1,56 @@
+name: CI y despliegue simulado
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias de prueba
+        working-directory: api
+        run: python -m pip install -r requirements.txt
+      - name: Ejecutar pruebas unitarias
+        working-directory: api
+        run: python -m unittest -v
+      - name: Validar sintaxis de Python y JavaScript
+        run: |
+          python -m py_compile api/app.py api/test_app.py
+          node --check frontend/app.js
+      - name: Validar Docker Compose
+        run: docker compose --env-file .env.example -f compose.yaml config -q
+      - name: Construir las imágenes
+        run: docker compose --env-file .env.example -f compose.yaml build
+      - name: Iniciar el entorno de prueba
+        run: docker compose --env-file .env.example -f compose.yaml up -d
+      - name: Validar salud y catálogo por frontend
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8081/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8081/health | grep -q '"status":"ok"'
+          curl --fail --silent http://127.0.0.1:8081/api/documentos | grep -q '"total":8'
+          curl --fail --silent 'http://127.0.0.1:8081/api/documentos?categoria=Formularios' | grep -q '"total":2'
+      - name: Recoger estado y logs
+        if: always()
+        run: |
+          docker compose --env-file .env.example -f compose.yaml ps --all
+          docker compose --env-file .env.example -f compose.yaml logs --no-color || true
+      - name: Detener servicios de prueba
+        if: always()
+        run: docker compose --env-file .env.example -f compose.yaml down --remove-orphans
+      - name: Despliegue simulado
+        run: echo "Imágenes verificadas para despliegue controlado; no se publica en servidores externos."

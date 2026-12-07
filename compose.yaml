@@ -1,0 +1,44 @@
+# Aplicación local de dos servicios en una red privada.
+services:
+  api:
+    build:
+      context: ./api
+    image: catalogo-documentos-api:local
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      CATALOG_PATH: /data/documentos.json
+    volumes:
+      - ./api/data:/data:ro
+    expose:
+      - "5000"
+    networks: [catalogo-interno]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    image: catalogo-documentos-frontend:local
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [catalogo-interno]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+networks:
+  catalogo-interno:
+    name: catalogo-documentos-interno
+    driver: bridge

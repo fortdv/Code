@@ -1,0 +1,5 @@
+# Arquitectura y estrategia de despliegue
+
+El navegador consulta la interfaz por `127.0.0.1:8081`. Nginx sirve los archivos estáticos y actúa como proxy inverso para `/api/` y `/health`. Dentro de la red bridge dedicada, el nombre DNS `api` conduce a la aplicación Flask en el puerto interno 5000. La API entrega ocho registros ficticios y permite filtrar por categoría o texto.
+
+La API no publica puertos en el anfitrión; Compose espera que su healthcheck responda antes de iniciar el frontend. El Dockerfile del frontend incluye una comprobación HTTP y Compose declara el mismo chequeo de disponibilidad. La interfaz queda enlazada solo a loopback. El puerto 8081 se configuró después de encontrar ocupado el 8080. El workflow automatiza validaciones, construcción, pruebas y despliegue simulado; su ejecución auténtica en GitHub requiere un repositorio remoto.
