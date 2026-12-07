@@ -34,6 +34,23 @@ jobs:
         run: docker compose --env-file .env.example -f compose.yaml build
       - name: Iniciar el entorno de prueba
         run: docker compose --env-file .env.example -f compose.yaml up -d
+      - name: Esperar healthchecks de ambos servicios
+        shell: bash
+        run: |
+          for i in {1..30}; do
+            api_id="$(docker compose --env-file .env.example -f compose.yaml ps -q api)"
+            frontend_id="$(docker compose --env-file .env.example -f compose.yaml ps -q frontend)"
+            api_status="$(docker inspect --format='{{.State.Health.Status}}' "$api_id")"
+            frontend_status="$(docker inspect --format='{{.State.Health.Status}}' "$frontend_id")"
+            if [[ "$api_status" == "healthy" && "$frontend_status" == "healthy" ]]; then
+              echo "API y frontend saludables."
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose --env-file .env.example -f compose.yaml ps --all
+          echo "Uno o más servicios no alcanzaron el estado healthy."
+          exit 1
       - name: Validar salud y catálogo por frontend
         shell: bash
         run: |
