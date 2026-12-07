@@ -43,7 +43,7 @@ El script guarda fecha, resultados de pruebas, estado de servicios, salud de con
 docker compose --env-file .env.example -f compose.yaml down --remove-orphans
 ```
 
-El workflow `.github/workflows/ci-pipeline.yml` también valida Compose, ejecuta pruebas unitarias, construye imágenes, inicia los servicios, consulta `/health` y `/api/documentos` por el frontend, recoge logs y detiene el entorno. Se activa con cambios en `main` o `master`, solicitudes de integración o ejecución manual (`workflow_dispatch`). La ejecución en GitHub requiere que el proyecto esté en un repositorio GitHub.
+El workflow `.github/workflows/ci-pipeline.yml` también valida Compose, ejecuta pruebas unitarias, construye imágenes, inicia los servicios, consulta `/health` y `/api/documentos` por el frontend, recoge logs y detiene el entorno. Se activa con cambios en `main` o `master`, solicitudes de integración o ejecución manual (`workflow_dispatch`). La rama predeterminada de este repositorio es `master`. La ejecución en GitHub requiere que el proyecto esté en un repositorio GitHub.
 
 ## Seguridad y configuración
 
